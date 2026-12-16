@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Members Only</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <a href="/" class="brand">Members Only</a>
+
+        <nav>
+          <a href="/">Home</a>
+
+          <% if (currentUser) { %>
+            <span>Welcome, <%= currentUser.username %></span>
+
+            <a href="/messages/new">Create Message</a>
+
+            <% if (currentUser.is_member) { %>
+              <span class="membership-status">Club Member</span>
+            <% } else { %>
+              <a href="/membership/join">Join the Club</a>
+            <% } %>
+
+            <form action="/auth/logout" method="POST">
+              <button type="submit" class="logout-btn">Log Out</button>
+            </form>
+          <% } else { %>
+            <a href="/auth/login">Log In</a>
+            <a href="/auth/signup">Sign Up</a>
+          <% } %>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container"></main>
+  </body>
+</html>

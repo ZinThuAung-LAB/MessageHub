@@ -1,0 +1,42 @@
+<%- include("../partials/header") %>
+
+<section class="auth-section">
+  <h1>Create a New Message</h1>
+
+  <p>Share your thoughts with the club community.</p>
+
+  <form action="/messages/new" method="POST" class="auth-form">
+    <div class="form-group">
+      <label for="title">Message Title</label>
+
+      <input
+        type="text"
+        id="title"
+        name="title"
+        maxlength="150"
+        placeholder="Enter your message title"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="text">Message Content</label>
+
+      <textarea
+        id="text"
+        name="text"
+        rows="7"
+        placeholder="Write your message here..."
+        required
+      ></textarea>
+    </div>
+
+    <button type="submit">Publish Message</button>
+  </form>
+
+  <p class="auth-redirect">
+    <a href="/">Cancel and return home</a>
+  </p>
+</section>
+
+<%- include("../partials/footer") %>

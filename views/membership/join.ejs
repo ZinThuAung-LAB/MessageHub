@@ -1,0 +1,43 @@
+
+<%- include("../partials/header") %>
+
+<section class="auth-section">
+  <h1>Join the Club</h1>
+
+  <p>
+    Become a member to discover who is sharing
+    messages in our private community.
+  </p>
+
+  <% if (errors && errors.length > 0) { %>
+    <ul class="error-list">
+      <% errors.forEach(function(error) { %>
+        <li><%= error %></li>
+      <% }); %>
+    </ul>
+  <% } %>
+
+  <form
+    action="/membership/join"
+    method="POST"
+    class="auth-form"
+    novalidate
+  >
+    <div class="form-group">
+      <label for="passcode">Club Passcode</label>
+
+      <input
+        type="password"
+        id="passcode"
+        name="passcode"
+        autocomplete="off"
+        placeholder="Enter the secret passcode"
+        required
+      />
+    </div>
+
+    <button type="submit">Join the Club</button>
+  </form>
+</section>
+
+<%- include("../partials/footer") %>

@@ -1,0 +1,356 @@
+/* Global styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f8;
+  color: #222;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Header */
+.site-header {
+  background-color: #172033;
+  color: white;
+  padding: 20px 0;
+}
+
+.site-header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #60a5fa;
+}
+
+/* Main content */
+main {
+  flex: 1;
+}
+
+.welcome-section {
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.welcome-section h1 {
+  font-size: 36px;
+  margin-bottom: 16px;
+}
+
+.welcome-section p {
+  color: #666;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Footer */
+.site-footer {
+  background-color: #172033;
+  color: #ccc;
+  text-align: center;
+  padding: 20px;
+  margin-top: auto;
+}
+
+/* Responsive layout */
+@media (max-width: 600px) {
+  .site-header .container {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  nav {
+    gap: 16px;
+  }
+
+  .welcome-section {
+    padding: 70px 15px;
+  }
+
+  .welcome-section h1 {
+    font-size: 28px;
+  }
+}
+
+/* Authentication Pages */
+.auth-section {
+  width: 100%;
+  max-width: 480px;
+  margin: 60px auto;
+  padding: 36px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+}
+
+.auth-section h1 {
+  font-size: 28px;
+  color: #172033;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.auth-section > p {
+  color: #64748b;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-size: 15px;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.form-group input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.auth-form button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 7px;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.auth-form button:hover {
+  background-color: #1d4ed8;
+}
+
+.auth-redirect {
+  margin-top: 24px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.auth-redirect a,
+.auth-section > a {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-redirect a:hover,
+.auth-section > a:hover {
+  text-decoration: underline;
+}
+
+/* Validation Errors */
+.error-list {
+  list-style: none;
+  padding: 12px 15px;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 7px;
+  color: #b91c1c;
+  font-size: 14px;
+}
+
+.error-list li + li {
+  margin-top: 5px;
+}
+
+/* Authentication Responsive Design */
+@media (max-width: 600px) {
+  .auth-section {
+    margin: 35px auto;
+    padding: 25px 20px;
+  }
+
+  .auth-section h1 {
+    font-size: 24px;
+  }
+}
+
+.logout-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.logout-btn:hover {
+  color: #60a5fa;
+}
+
+.membership-status {
+  display: inline-block;
+  padding: 5px 10px;
+  background-color: #dcfce7;
+  color: #166534;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Message form */
+.form-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.form-group textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Message Board */
+.messages-section {
+  max-width: 850px;
+  width: 90%;
+  margin: 20px auto 60px;
+}
+
+.messages-section h2 {
+  color: #172033;
+  font-size: 26px;
+  margin-bottom: 24px;
+}
+
+.message-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.message-card {
+  background-color: #ffffff;
+  padding: 24px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.message-card h3 {
+  color: #172033;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.message-content {
+  color: #475569;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-bottom: 20px;
+}
+
+.message-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.create-message-btn {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 12px 20px;
+  background-color: #2563eb;
+  color: white;
+  text-decoration: none;
+  border-radius: 7px;
+  font-weight: 600;
+}
+
+.create-message-btn:hover {
+  background-color: #1d4ed8;
+}
+
+.empty-messages {
+  color: #64748b;
+  text-align: center;
+  padding: 40px 20px;
+  background-color: white;
+  border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+  .message-card {
+    padding: 18px;
+  }
+
+  .message-meta {
+    flex-direction: column;
+  }
+}

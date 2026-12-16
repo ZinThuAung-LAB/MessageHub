@@ -1,0 +1,50 @@
+<%- include("partials/header") %>
+
+<section class="welcome-section">
+  <h1>Welcome to the Club</h1>
+
+  <p>
+    A private space for members to share their thoughts and connect with one
+    another.
+  </p>
+
+  <% if (currentUser) { %>
+    <a href="/messages/new" class="create-message-btn">
+      + Create New Message
+    </a>
+  <% } %>
+</section>
+
+<section class="message-section">
+  <h2>Community Messages</h2>
+
+  <% if (messages.length === 0) { %>
+    <p class="empty-messages">
+      No Messages yet. Be the first to share something!
+    </p>
+  <% } else { %>
+    <div class="message-list">
+      <% messages.forEach(function(message) { %>
+        <article class="message-card">
+          <h3><%= message.title %></h3>
+
+          <p class="message-content"><%= message.text %></p>
+
+          <% if (canSeeAuthorDetails) { %>
+            <div class="message-meta">
+              <span>
+                By <%= message.first_name %> <%= message.last_name %>
+              </span>
+
+              <span>
+                <%= new Date(message.created_at).toLocaleString() %>
+              </span>
+            </div>
+          <% } %>
+        </article>
+      <% }) %>
+    </div>
+  <% } %>
+</section>
+
+<%- include("partials/footer") %>

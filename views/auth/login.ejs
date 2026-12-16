@@ -1,0 +1,53 @@
+
+<%- include("../partials/header") %>
+
+<section class="auth-section">
+  <h1>Welcome Back</h1>
+  <p>Log in to access your club account.</p>
+
+  <form
+    action="/auth/login"
+    method="POST"
+    class="auth-form"
+  >
+    <% if (errors && errors.length > 0) { %>
+      <ul class="error-list">
+        <% errors.forEach(function(error) { %>
+          <li><%= error %></li>
+        <% }); %>
+      </ul>
+    <% } %>
+
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input
+        type="text"
+        id="username"
+        name="username"
+        autocomplete="username"
+        value="<%= username || '' %>"
+        required
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        autocomplete="current-password"
+        required
+      />
+    </div>
+
+    <button type="submit">Log In</button>
+  </form>
+
+  <p class="auth-redirect">
+    Don't have an account?
+    <a href="/auth/signup">Sign up</a>
+  </p>
+</section>
+
+<%- include("../partials/footer") %>
