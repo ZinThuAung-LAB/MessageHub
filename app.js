@@ -10,6 +10,10 @@ const membershipRouter = require("./routes/membershipRouter");
 const messageRouter = require("./routes/messageRouter");
 
 const app = express();
+
+if (process.env.NODE_ENV === "production") {
+  app.set("trust proxy", 1);
+}
 const PORT = process.env.PORT || 3000;
 
 // View engine
@@ -61,6 +65,6 @@ app.use("/membership", membershipRouter);
 app.use("/messages", messageRouter);
 
 // Start server
-app.listen(PORT, () => {
+app.listen(PORT, "0.0.0.0", () => {
   console.log(`Members Only running on http://localhost:${PORT}`);
 });

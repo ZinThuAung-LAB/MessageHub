@@ -51,7 +51,20 @@ async function getAllMessages(showAuthorDetails = false) {
   return rows;
 }
 
+async function deleteMessage(messageId) {
+  const query = `
+    DELETE FROM messages
+    WHERE id = $1
+    RETURNING id
+  `;
+
+  const { rows } = await pool.query(query, [messageId]);
+
+  return rows[0] || null;
+}
+
 module.exports = {
   createMessage,
   getAllMessages,
+  deleteMessage,
 };

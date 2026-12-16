@@ -1,3 +1,4 @@
+
 <%- include("partials/header") %>
 
 <section class="welcome-section">
@@ -15,7 +16,7 @@
   <% } %>
 </section>
 
-<section class="message-section">
+<section class="messages-section">
   <h2>Community Messages</h2>
 
   <% if (messages.length === 0) { %>
@@ -41,8 +42,22 @@
               </span>
             </div>
           <% } %>
+
+          <% if (currentUser && currentUser.is_admin) { %>
+            <div class="message-actions">
+              <form
+                action="/messages/<%= message.id %>/delete"
+                method="POST"
+                class="delete-message-form"
+              >
+                <button type="submit" class="delete-message-btn">
+                  Delete Message
+                </button>
+              </form>
+            </div>
+          <% } %>
         </article>
-      <% }) %>
+      <% }); %>
     </div>
   <% } %>
 </section>
